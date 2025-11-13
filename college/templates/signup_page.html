@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #d0e6fc, #f8c3e6);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ✅ Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: linear-gradient(90deg, #a312a8, #fc9825);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      flex-wrap: wrap;
+    }
+
+    .navbar h1 {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 9px 9px 10px black;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      position: relative;
+      padding: 8px 10px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: white;
+      color: #a312a8;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+     .menu-toggle {
+    display: none;
+    font-size: 20px;
+    cursor: pointer;
+    color:white;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 8px;
+    right: 20px;
+    z-index: 999;
+    transition: all 0.3s ease;
+  }
+
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+  }
+
+
+    /* ✅ Signup Container */
+    .signup-container {
+      background: #fff;
+      width: 700px;
+      max-width: 95%;
+      padding: 20px 30px;
+      border-radius: 18px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+      margin: 60px auto;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      font-size: 26px;
+      margin-bottom: 15px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 25px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      width: 100%;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #5563DE;
+      box-shadow: 0 0 5px rgba(1, 2, 10, 0.4);
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .signup-button {
+      grid-column: span 2;
+      background-color: #5563DE;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+    }
+
+    .signup-button:hover {
+      background-color: #0d1a7e;
+    }
+
+    .alert {
+      grid-column: span 2;
+      background: #fdecea;
+      border: 1px solid #f5c2c7;
+      color: #b3261e;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    p {
+      grid-column: span 2;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-top: 0;
+    }
+
+    a {
+      color: #5563de;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ✅ Footer */
+    footer {
+      background: linear-gradient(90deg, #a312a8, #fc9825);
+      color: white;
+      padding: 50px 20px 20px;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 60px;
+      padding-bottom: 30px;
+    }
+
+    .footer-col {
+      max-width: 260px;
+      flex: 1 1 250px;
+    }
+
+    .footer-col h4 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #fff;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      color: #f2f2f2;
+      font-size: 14px;
+      text-decoration: none;
+      line-height: 1.8;
+      display: block;
+      transition: color 0.3s ease;
+      text-align: left;
+    }
+
+    .footer-col a:hover {
+      color: #ffeb3b;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 15px;
+      font-size: 13px;
+    }
+
+    /* ✅ Medium screens (tablets) */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .nav-links {
+        margin-top: 10px;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .full-width,
+      .signup-button,
+      .alert,
+      p {
+        grid-column: span 1;
+      }
+
+      .signup-container {
+        width: 90%;
+        padding: 20px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+    }
+
+    /* ✅ Small screens (phones) */
+    @media (max-width: 480px) {
+      .navbar h1 {
+        font-size: 22px;
+      }
+
+      .nav-links a {
+        margin: 5px;
+        font-size: 14px;
+      }
+
+      .signup-container {
+        margin: 30px auto;
+        padding: 15px;
+      }
+
+      label {
+        font-size: 13px;
+      }
+
+      input {
+        font-size: 14px;
+        padding: 10px;
+      }
+      select{
+        font-size: 14px;
+        padding: 10px;
+        margin-left: 60px;
+      }
+
+      .signup-button {
+        font-size: 15px;
+        padding: 10px;
+      }
+      
+      .footer-col{
+        text-align: center;
+      }
+      .footer-col h4 {
+        font-size: 16px;
+      }
+
+      .footer-col p,
+      .footer-col a {
+        font-size: 13px;
+        text-align: center;
+      }
+      .drop{
+        width: 50%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav class="navbar">
+    <h1>CollegePortal</h1>
+      <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-links">
+      <a href="{% url 'home_page' %}">Home</a>
+      <a href="{% url 'home_page' %}#about">About</a>
+      <a href="{% url 'home_page' %}#features">Features</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ✅ Signup Form -->
+  <div class="signup-container">
+    <h2>Teacher Signup</h2>
+    <form action="{% url 'signup_user' %}" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="fname">First Name</label>
+        <input type="text" id="fname" name="fname" required />
+      </div>
+
+      <div class="form-group">
+        <label for="lname">Last Name</label>
+        <input type="text" id="lname" name="lname" required />
+      </div>
+
+      <div class="form-group">
+        <label for="uname">Username</label>
+        <input type="text" id="uname" name="uname" required />
+      </div>
+
+      <div class="form-group">
+        <label for="mail">Email</label>
+        <input type="email" id="mail" name="mail" pattern=".*\.com$" title="Email must end with .com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phn">Phone Number</label>
+        <input type="text" id="phn" name="phn" maxlength="10" pattern="^[0-9]{10}$" title="Enter a valid 10-digit phone number" required />
+      </div>
+
+      <div class="form-group full-width">
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" required />
+      </div>
+
+      <div class="form-group">
+        <label for="c">Course</label>
+        <select id="c" class="drop" name="c" required>
+          {% for course in courses %}
+          <option value="{{ course.id }}">{{ course.coursename }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Profile Image</label>
+        <input type="file" id="image" name="image" accept="image/*" />
+      </div>
+
+      <div class="form-group">
+        <label for="pass">Password</label>
+        <input type="password" id="pass" name="pass" minlength="6" title="Password must be at least 6 characters" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cpass">Confirm Password</label>
+        <input type="password" id="cpass" name="cpass" required />
+      </div>
+
+      <button type="submit" class="signup-button">Sign Up</button>
+
+      {% for m in messages %}
+      <div class="alert">{{ m }}</div>
+      {% endfor %}
+
+      <p>Already have an account? <a href="{% url 'login_page' %}">Log In</a></p>
+    </form>
+  </div>
+
+  <!-- ✅ Footer -->
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <p>Our College Management System simplifies academic operations and enhances digital campus experiences for administrators, teachers, and students.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="{% url 'home_page' %}">Home</a>
+        <a href="{% url 'home_page' %}#about">About</a>
+        <a href="{% url 'home_page' %}#features">Features</a>
+        <a href="{% url 'login_page' %}">Login</a>
+        <a href="{% url 'signup_page' %}">Signup</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-envelope"></i> support@collegeportal.edu</p>
+        <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa-solid fa-location-dot"></i> Kerala, India</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 College Management System. All rights reserved.
+    </div>
+  </footer>
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

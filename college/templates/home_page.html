@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 40px;
+      background: linear-gradient(90deg, #a312a8, #fc9825);
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      flex-wrap: wrap;
+    }
+
+    .navbar h1 {
+      font-size: 30px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: 1px;
+      text-shadow: 9px 9px 10px black;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 8px 15px;
+      font-weight: 500;
+      position: relative;
+      padding: 8px 10px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background-color: white;
+      color: #a312a8;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+  .menu-toggle {
+    display: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: white;
+    background: transparent;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    position: absolute;
+    top: 8px;
+    right: 20px;
+    z-index: 999;
+    transition: all 0.3s ease;
+  }
+
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+    }
+
+    .nav-links.show {
+      display: flex;
+    }
+  }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url('https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=1600&q=80') center center/ cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 350px 20px;
+      max-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero h2 {
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+      font-size: clamp(14px, 2.5vw, 18px);
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.95;
+      line-height: 1.6;
+      padding: 0 10px;
+    }
+
+    /* Button Section */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      font-size: 17px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn {
+      background: #a312a8;
+      color: white;
+    }
+
+    .signup-btn {
+      background: #fc7425;
+      color: white;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Info Section */
+    .info {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .info h3 {
+      font-size: clamp(20px, 3vw, 28px);
+      color: #222;
+      margin-bottom: 10px;
+    }
+
+    .info p {
+      font-size: clamp(14px, 2vw, 16px);
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Features Section */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 35px;
+      padding: 50px 20px;
+    }
+
+    .feature-card {
+      background: white;
+      width: 260px;
+      padding: 25px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-card i {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #1976d2;
+    }
+
+    .feature-card h4 {
+      font-size: 18px;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #a312a8, #fc9825);
+      color: white;
+      padding: 50px 20px 20px;
+      font-size: 14px;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 60px;
+      padding-bottom: 30px;
+    }
+
+    .footer-col {
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #fff;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .footer-col p,
+    .footer-col a {
+      color: #f2f2f2;
+      font-size: 14px;
+      text-decoration: none;
+      line-height: 1.8;
+      display: block;
+      transition: color 0.3s ease;
+      word-wrap: break-word;
+    }
+
+    .footer-col a:hover {
+      color: #ffeb3b;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      padding-top: 15px;
+      font-size: 13px;
+    }
+
+    /* ✅ Responsive Enhancements */
+    @media (max-width: 992px) {
+      .navbar {
+        padding: 10px 20px;
+      }
+
+      .navbar h1 {
+        font-size: 24px;
+      }
+
+      .feature-card {
+        width: 45%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 80px 15px;
+        height: auto;
+        min-height: 280px;
+        background-attachment: scroll;
+      }
+
+      .buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .feature-card {
+        width: 80%;
+      }
+
+      .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .btn {
+        font-size: 15px;
+        padding: 12px 24px;
+      }
+
+      .feature-card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <h1>CollegePortal</h1>
+    <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-links">
+      <a href="{% url 'home_page' %}">Home</a>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h2>Empowering Education with Smart Management</h2>
+    <p>Streamline your college administration — add courses, manage teachers and students, and keep everything organized from one powerful dashboard.</p>
+    <div class="buttons">
+      <a href="{% url 'login_page' %}"><button class="btn login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</button></a>
+      <a href="{% url 'signup_page' %}"><button class="btn signup-btn"><i class="fa-solid fa-user-plus"></i> Teacher Signup</button></a>
+    </div>
+  </section>
+
+  <section class="info" id="about">
+    <h3>Welcome to College Management System</h3>
+    <p>This platform allows administrators to manage courses, students, and teachers seamlessly while giving teachers easy access to their profiles and updates.</p>
+  </section>
+
+  <section class="features" id="features">
+    <div class="feature-card">
+      <i class="fa-solid fa-book"></i>
+      <h4>Course Management</h4>
+      <p>Easily add and modify courses with fee and schedule details.</p>
+    </div>
+
+    <div class="feature-card">
+      <i class="fa-solid fa-users"></i>
+      <h4>Student Records</h4>
+      <p>Maintain detailed student profiles with edit and delete options.</p>
+    </div>
+
+    <div class="feature-card">
+      <i class="fa-solid fa-chalkboard-user"></i>
+      <h4>Teacher Profiles</h4>
+      <p>Teachers can view and update their personal information anytime.</p>
+    </div>
+
+    <div class="feature-card">
+      <i class="fa-solid fa-lock"></i>
+      <h4>Secure Access</h4>
+      <p>Separate login for Admin and Teachers ensures system safety.</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>About Us</h4>
+        <p>Our College Management System simplifies academic operations and enhances digital campus experiences for administrators, teachers, and students.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="{% url 'home_page' %}">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="{% url 'login_page' %}">Login</a>
+        <a href="{% url 'signup_page' %}">Signup</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-envelope"></i> support@collegeportal.edu</p>
+        <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa-solid fa-location-dot"></i> Kerala, India</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 College Management System. All rights reserved.
+    </div>
+  </footer>
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>
